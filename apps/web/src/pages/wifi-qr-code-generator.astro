@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QrGenerator from '../components/QrGenerator';
+---
+<BaseLayout
+  title="WiFi QR Code Generator – Share Your Password with a Scan"
+  description="Create a QR code that lets guests join your WiFi without typing the password. Free, no sign-up, works in your browser. Download as PNG or SVG.">
+  <h1>WiFi QR Code Generator</h1>
+  <p class="sub">Enter your network name and password, and guests can join by scanning the code with their phone camera.</p>
+  <QrGenerator client:load initialMode="wifi" />
+  <article>
+    <h2>How to share your WiFi with a QR code</h2>
+    <p>Enter the network name exactly as it appears on your router, add the password, and pick the security type (most home networks use WPA). Download the code and print it or put it on a screen. Your details are never uploaded; the code is built in your browser.</p>
+    <p>Need a code for a link or plain text instead? Use the <a href="/">main QR code generator</a>.</p>
+  </article>
+</BaseLayout>

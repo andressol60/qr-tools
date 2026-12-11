@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+import type { FaqItem } from '../data/faq';
+interface Props { title: string; description: string; faq?: FaqItem[] }
+const { title, description, faq } = Astro.props;
+const ld = faq && {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  </head>
+  <body>
+    <div class="wrap">
+      <slot />
+      <footer>QR Code is a registered trademark of DENSO WAVE INCORPORATED.</footer>
+    </div>
+  </body>
+</html>

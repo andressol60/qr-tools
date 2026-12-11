@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QrGenerator from '../components/QrGenerator';
+import Faq from '../components/Faq.astro';
+import { faq } from '../data/faq';
+---
+<BaseLayout
+  title="Free QR Code Generator – No Sign-up, Download PNG or SVG"
+  description="Make a QR code for any link, text or WiFi network in seconds. Free, no sign-up, no watermark. Download as PNG or SVG. Runs in your browser; nothing is uploaded."
+  faq={faq}>
+  <h1>Free QR Code Generator</h1>
+  <p class="sub">Turn a link, text or WiFi login into a QR code. No sign-up, no watermark, and nothing leaves your device.</p>
+  <QrGenerator client:load />
+  <article>
+    <h2>How to make a QR code</h2>
+    <p>Type or paste your link or text, and the code updates as you type. Pick a color if you like, then download it as a PNG for screens and documents or as an SVG for printing at any size. Always scan the finished code with your phone before you print it.</p>
+    <h2>Tips for codes that scan reliably</h2>
+    <p>Keep strong contrast between the code and its background, with the darker color on the QR pattern. Leave the blank margin around it. Shorter links make simpler, easier-to-scan codes. Use higher error correction only if you plan to cover part of the code.</p>
+    <Faq items={faq} />
+  </article>
+</BaseLayout>

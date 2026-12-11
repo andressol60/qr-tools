@@ -1,0 +1,6 @@
+---
+import type { FaqItem } from '../data/faq';
+const { items } = Astro.props as { items: FaqItem[] };
+---
+<h2>Frequently asked questions</h2>
+{items.map((i) => (<><h3>{i.q}</h3><p>{i.a}</p></>))}
