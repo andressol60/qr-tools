@@ -14,13 +14,5 @@ apps/
 - `data/`        textos reutilizables (FAQ)
 - `styles/`      CSS global
 
-## Comandos (dentro de apps/web, requiere Node 20+)
-```
-npm install
-npm run dev       # desarrollo en http://localhost:4321
-npm run build     # genera la carpeta dist/ lista para subir
-```
-Publicar: Cloudflare Pages -> directorio de salida `dist`, comando `npm run build`, raíz `apps/web`.
-
 ## Pendiente al tener dominio
 Añadir `site: 'https://tudominio.com'` en astro.config.mjs y el plugin `@astrojs/sitemap`.
