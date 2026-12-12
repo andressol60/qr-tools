@@ -31,3 +31,6 @@ h3{font-size:1.05rem;margin:20px 0 4px}
 p{margin:0 0 12px}
 footer{margin-top:44px;color:var(--mute);font-size:.88rem}
 @media(max-width:780px){.tool{grid-template-columns:1fr}.prev{position:static}}
+
+h1,.sub{text-align:center}
+.sub{margin:0 auto 24px}
